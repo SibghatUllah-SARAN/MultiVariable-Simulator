@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1d">
+  <title>MathViz Studio | 3D Function Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="navbar topbar">
+      <a class="brand" href="./"><span class="brand-mark">M</span><span>MathViz<span class="brand-light"> Studio</span><small>LEARN · VISUALIZE · EXPLORE</small></span></a>
+      <div class="nav-right"><span class="status-dot"></span><span class="status-text" id="serverStatus">JavaScript math engine ready</span><a class="github-link" href="https://github.com/sibghatullah-saran" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </nav>
+
+    <main class="container-fluid page-wrap">
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span></span> MULTIVARIABLE CALCULUS LAB</div>
+          <h1>Turn equations into<br><span>living 3D mathematics.</span></h1>
+          <p class="hero-copy">Explore surfaces, contour maps, and the geometry behind functions of two variables — powered by JavaScript.</p>
+        </div>
+        <div class="hero-chip"><span class="chip-icon">∑</span><div><b>Interactive Math Engine</b><small>JavaScript + Math.js + Plotly</small></div></div>
+      </section>
+
+      <section class="workspace">
+        <aside class="control-panel">
+          <div class="panel-heading"><div><span class="section-kicker">01 / INPUT</span><h2>Function setup</h2></div><span class="live-tag">LIVE LAB</span></div>
+          <label class="field-label" for="equation">YOUR FUNCTION <span>z =</span></label>
+          <div class="equation-wrap"><span class="equation-prefix">z =</span><input id="equation" class="equation-input" value="x**2 + y**2" spellcheck="false" autocomplete="off" aria-label="Function of x and y"></div>
+          <div class="helper">Use x and y. Example: <code>sin(x) * cos(y)</code></div>
+          <label class="field-label mt-4">QUICK EXAMPLES</label>
+          <div class="examples">
+            <button class="example-btn active" data-expression="x**2 + y**2"><span class="example-shape bowl">⌒</span><span><b>Paraboloid</b><small>x² + y²</small></span></button>
+            <button class="example-btn" data-expression="x**2 - y**2"><span class="example-shape saddle">∿</span><span><b>Saddle</b><small>x² − y²</small></span></button>
+            <button class="example-btn" data-expression="x*y"><span class="example-shape plane">⌁</span><span><b>Hyperbolic</b><small>xy</small></span></button>
+            <button class="example-btn" data-expression="sin(x)*cos(y)"><span class="example-shape wave">≈</span><span><b>Wave surface</b><small>sin(x) cos(y)</small></span></button>
+            <button class="example-btn" data-expression="sqrt(x**2 + y**2)"><span class="example-shape cone">△</span><span><b>Cone</b><small>√(x² + y²)</small></span></button>
+          </div>
+
+          <div class="range-heading"><label class="field-label mb-0">X RANGE</label><span id="xRangeValue">−5 to 5</span></div>
+          <div class="range-pair"><input id="xMin" type="number" value="-5" step="0.5" aria-label="X minimum"><input id="xMax" type="number" value="5" step="0.5" aria-label="X maximum"></div>
+          <div class="range-heading"><label class="field-label mb-0">Y RANGE</label><span id="yRangeValue">−5 to 5</span></div>
+          <div class="range-pair"><input id="yMin" type="number" value="-5" step="0.5" aria-label="Y minimum"><input id="yMax" type="number" value="5" step="0.5" aria-label="Y maximum"></div>
+          <button id="plotButton" class="btn-generate"><span>Generate visualization</span><span>↗</span></button>
+          <p class="panel-note"><span>✦</span> Calculations run directly in your browser.</p>
+        </aside>
+
+        <section class="visual-panel">
+          <div class="visual-top">
+            <div><span class="section-kicker">02 / VISUALIZATION</span><h2>Function explorer</h2></div>
+            <div class="view-switch" role="group" aria-label="Graph view">
+              <button class="view-btn selected" data-view="surface">3D Surface</button>
+              <button class="view-btn" data-view="contour">Contour 2D</button>
+            </div>
+          </div>
+          <div class="graph-meta"><span class="graph-dot"></span><span id="graphLabel">z = x² + y²</span><span class="meta-divider"></span><span id="graphMode">3D SURFACE</span></div>
+          <div id="plot" class="plot-area"><div class="plot-placeholder"><div class="placeholder-icon">⌁</div><b>Your graph will appear here</b><span>Enter a function and generate its visualization.</span></div></div>
+          <div class="graph-footer"><span>DRAG TO ROTATE <i>·</i> SCROLL TO ZOOM</span><span>LIVE COMPUTED <b>●</b></span></div>
+        </section>
+      </section>
+
+      <section class="insight-grid">
+        <article class="insight-card"><span class="insight-icon purple">ƒ</span><div><span class="section-kicker">THE MATHEMATICS</span><h3>Two inputs, one surface</h3><p>A multivariable function takes x and y as inputs and returns a height z. The result can be viewed as a surface in 3D space.</p></div></article>
+        <article class="insight-card"><span class="insight-icon cyan">◎</span><div><span class="section-kicker">CONTOUR LINES</span><h3>Same height, different view</h3><p>A contour plot joins points with the same z-value. It is like looking down at the 3D surface from above.</p></div></article>
+        <article class="insight-card"><span class="insight-icon gold">⌖</span><div><span class="section-kicker">EXPLORE</span><h3>See the shape</h3><p>Compare bowl-shaped surfaces, saddle points, waves, and other patterns by changing the equation.</p></div></article>
+      </section>
+      <footer class="footer"><span>MathViz Studio <span class="footer-muted">· Academic demonstration project</span></span><span>Built with JavaScript, Math.js, Bootstrap & Plotly</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast-message" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
